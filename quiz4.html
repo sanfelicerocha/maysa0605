@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Quiz 4</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #f4f6f8;
+}
+
+table {
+    margin: auto;
+    border-collapse: collapse;
+    width: 60%;
+}
+
+td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    cursor: pointer;
+}
+
+#resultado {
+    font-size: 20px;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Qual o tempo máximo para sacar no vôlei?</h2>
+
+<table>
+<tr onclick="responder(false)">
+<td>4 segundos</td>
+</tr>
+
+<tr onclick="responder(false)">
+<td>15 segundos</td>
+</tr>
+
+<tr onclick="responder(true)">
+<td>8 segundos</td>
+</tr>
+</table>
+
+<p id="resultado"></p>
+
+<button onclick="finalizar()">Finalizar Quiz</button>
+
+<script>
+function responder(correta){
+    let res = document.getElementById("resultado");
+
+    if(correta){
+        res.textContent = "✔ Acertou!";
+        res.style.color = "green";
+        localStorage.setItem("acertos", (Number(localStorage.getItem("acertos")) || 0) + 1);
+    } else {
+        res.textContent = "✖ Errou!";
+        res.style.color = "red";
+        localStorage.setItem("erros", (Number(localStorage.getItem("erros")) || 0) + 1);
+    }
+}
+
+function finalizar(){
+    window.location.href = "final.html";
+}
+</script>
+
+</body>
+</html>

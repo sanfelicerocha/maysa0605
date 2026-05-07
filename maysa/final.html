@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Resultado</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #f4f6f8;
+    padding-top: 100px;
+}
+
+h1 {
+    color: #2c3e50;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Quiz Finalizado 🎉</h1>
+
+<p id="resultado"></p>
+
+<button onclick="replay()">Jogar novamente</button>
+
+<script>
+let acertos = Number(localStorage.getItem("acertos")) || 0;
+let erros = Number(localStorage.getItem("erros")) || 0;
+
+document.getElementById("resultado").innerHTML =
+"✔ Acertos: " + acertos + "<br>✖ Erros: " + erros;
+
+function replay(){
+    localStorage.clear();
+    window.location.href = "quiz1.html";
+}
+</script>
+
+</body>
+</html>

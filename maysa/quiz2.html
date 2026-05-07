@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Quiz 2</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #f4f6f8;
+}
+
+table {
+    margin: auto;
+    border-collapse: collapse;
+    width: 60%;
+}
+
+td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    cursor: pointer;
+}
+
+#resultado {
+    font-size: 20px;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Qual das alternativas não representa um rodízio de vôlei?</h2>
+
+<table>
+<tr onclick="responder(true)">
+<td>4 x 3 — Rodízio com 3 levantadores</td>
+</tr>
+
+<tr onclick="responder(false)">
+<td>4 x 2 — Rodízio com 2 levantadores</td>
+</tr>
+
+<tr onclick="responder(false)">
+<td>5 x 1 — Rodízio com 1 levantador</td>
+</tr>
+
+<tr onclick="responder(false)">
+<td>6 x 0 — Jogadores em todas as posições</td>
+</tr>
+</table>
+
+<p id="resultado"></p>
+
+<!-- 🔽 SÓ FOI ADICIONADO ISSO ABAIXO -->
+<button onclick="proximo()">Próxima pergunta</button>
+
+<script>
+function responder(correta){
+    let res = document.getElementById("resultado");
+
+    if(correta){
+        res.textContent = "✔ Acertou!";
+        res.style.color = "green";
+        localStorage.setItem("acertos", (Number(localStorage.getItem("acertos")) || 0) + 1);
+    } else {
+        res.textContent = "✖ Errou!";
+        res.style.color = "red";
+        localStorage.setItem("erros", (Number(localStorage.getItem("erros")) || 0) + 1);
+    }
+}
+
+/* 🔽 NOVO AJUSTE ADICIONADO */
+function proximo(){
+    window.location.href = "quiz3.html";
+}
+</script>
+
+</body>
+</html>

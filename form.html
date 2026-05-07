@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulário GET</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 400px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 15px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007BFF;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Formulário (GET)</h2>
+
+    <form action="formulario_get(1).php" method="GET">
+        
+        <label>Nome:</label>
+        <input type="text" name="nome" required>
+
+        <label>CPF:</label>
+        <input type="text" name="cpf" required>
+
+        <label>Data de Nascimento:</label>
+        <input type="date" name="data_nascimento" required>
+
+        <label>Idade:</label>
+        <input type="number" name="idade" required>
+
+        <label>Sexo:</label>
+        <select name="sexo" required>
+            <option value="">Selecione</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Feminino">Feminino</option>
+        </select>
+
+        <label>Telefone:</label>
+        <input type="tel" name="telefone">
+
+        <label>Email:</label>
+        <input type="email" name="email">
+
+        <button type="submit">Enviar</button>
+
+    </form>
+</div>
+
+</body>
+</html>
